@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karaoke host</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .page { max-width: 1240px; margin: 0 auto; padding: 0 24px 60px; }
+  .top { display: flex; align-items: center; gap: 12px; padding: 16px 0; flex-wrap: wrap; }
+  .top h1 { font-size: 1.5rem; margin-right: auto; }
+  .notice { background: var(--sung); color: var(--deep); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; font-weight: 600; display: flex; align-items: center; gap: 14px; }
+  .notice span { flex: 1; }
+  .notice button { background: var(--deep); color: #fff; }
+  #now { background: var(--deep); border-radius: 16px; padding: 20px 22px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  #now .what { flex: 1 1 320px; min-width: 0; }
+  #now h2 { font-size: 2rem; line-height: 1.1; color: var(--sung); }
+  #now .buttons { margin: 0; }
+  progress { width: 100%; height: 6px; margin-top: 12px; display: block; appearance: none; border: 0; border-radius: 3px; overflow: hidden; background: var(--raised); }
+  progress::-webkit-progress-bar { background: var(--raised); }
+  progress::-webkit-progress-value { background: var(--sung); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; margin-top: 24px; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+  .head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .head h3 { font-size: 1.2rem; margin-right: auto; }
+  ol, ul { list-style: none; margin: 0; padding: 0; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 8px 6px; border-bottom: 1px solid #2b3c80; position: relative; }
+  #queue .item { cursor: grab; }
+  #queue .n { touch-action: none; }
+  #queue:has(.dragging) { cursor: grabbing; user-select: none; }
+  .item.dragging { opacity: .35; }
+  .item.before::before, .item.after::after { content: ''; position: absolute; left: 0; right: 0; height: 4px; border-radius: 2px; background: var(--sung); }
+  .item.before::before { top: -2px; } .item.after::after { bottom: -2px; }
+  .n { width: 1.7em; text-align: right; font-size: 1.15rem; font-weight: 700; color: var(--soft); flex: none; }
+  .who { flex: 1; min-width: 0; }
+  .who b { font-size: 1.08rem; }
+  .tag { font-size: .85rem; color: var(--deep); background: var(--sung); border-radius: 6px; padding: 1px 7px; margin-left: 8px; font-weight: 600; }
+  .item button { padding: 6px 11px; min-height: 36px; font-size: .92rem; }
+  aside > section { margin-bottom: 28px; }
+  aside h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  aside .qr { width: 170px; }
+  aside a { color: #fff; }
+  .setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
+  .setting input[type=number] { width: 84px; min-height: 40px; }
+  .setting input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--sung); }
+  #library .tools { display: flex; gap: 10px; margin: 18px 0 12px; }
+  #library .chips { flex-wrap: wrap; margin-bottom: 10px; }
+  .sections { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; }
+  .sections label { margin: 0; font-weight: 400; display: flex; gap: 7px; align-items: center; min-height: 32px; }
+  .sections input { width: 18px; height: 18px; accent-color: var(--sung); margin: 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <h1>Karaoke host</h1>
+    <button id="view" class="quiet">Edit song list</button>
+    <button id="open">Open big screen</button>
+    <button id="live" class="main"></button>
+  </div>
+  <div id="notices"></div>
+  <div id="party">
+    <div id="now"></div>
+    <div class="cols">
+      <section>
+        <div class="head"><h3 id="count">Queue</h3><button id="spread">Take turns</button></div>
+        <p class="soft">Drag to reorder. “Take turns” spreads out people who added several songs.</p>
+        <ol id="queue"></ol>
+      </section>
+      <aside>
+        <section>
+          <h3>Guests join here</h3>
+          <div id="join"></div>
+        </section>
+        <section>
+          <h3>Settings</h3>
+          <label class="setting">Guests can add songs <input type="checkbox" id="accepting"></label>
+          <label class="setting">Countdown before each song, in seconds <input type="number" id="countdown" min="3" max="600"></label>
+          <label class="setting">Always pause after a song <input type="checkbox" id="pause-after"></label>
+          <button id="reset" class="quiet" style="padding-left:0">Clear everything</button>
+        </section>
+        <section>
+          <h3>Already played</h3>
+          <ul id="history"></ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <div id="library" hidden>
+    <div class="tools">
+      <input type="search" id="lib-q" placeholder="Search your list, or paste a YouTube link" aria-label="Search your list, or paste a YouTube link">
+      <button id="lib-online" class="main" style="flex:none">Find on YouTube</button>
+    </div>
+    <div class="chips" id="lib-chips" role="group" aria-label="Sections"></div>
+    <p class="soft" id="lib-note"></p>
+    <ul id="lib-list"></ul>
+    <button id="lib-more" hidden>Show more</button>
+  </div>
+</div>
+<dialog id="edit"><form method="dialog" id="edit-form">
+  <h2 id="edit-title"></h2>
+  <div id="edit-song-fields">
+    <label>Song<input type="text" id="edit-song" maxlength="120"></label>
+    <label>Artist or show<input type="text" id="edit-artist" maxlength="120"></label>
+    <label for="edit-new">Sections</label>
+    <div class="sections" id="edit-sections"></div>
+    <label>New section (optional)<input type="text" id="edit-new" maxlength="40"></label>
+  </div>
+  <label id="edit-names-field">Singing<input type="text" id="edit-names" maxlength="60"></label>
+  <div class="buttons"><button type="button" class="quiet" id="edit-cancel">Cancel</button><button class="main">Save</button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="/host.js"></script>
+</body>
+</html>

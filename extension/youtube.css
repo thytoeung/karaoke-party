@@ -1,0 +1,20 @@
+/* Applies only while this tab is the karaoke big screen. */
+html.karaoke-stage, html.karaoke-stage body { overflow: hidden !important; background: #000 !important; }
+html.karaoke-stage body { visibility: hidden !important; }
+html.karaoke-stage #movie_player { visibility: visible !important; }
+html.karaoke-stage #movie_player {
+  position: fixed !important; inset: 0 0 auto 0 !important;
+  width: 100vw !important; height: 84vh !important; min-height: 0 !important; max-height: none !important;
+  z-index: 2147483000 !important; border-radius: 0 !important; background: #000 !important;
+}
+html.karaoke-stage #movie_player .html5-video-container { width: 100% !important; height: 100% !important; }
+html.karaoke-stage #movie_player video.html5-main-video {
+  position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important;
+  object-fit: contain !important; border-radius: 0 !important;
+}
+/* Suggestions for other videos, shown over the end of a song. */
+html.karaoke-stage :is(.ytp-ce-element, .ytp-endscreen-content, .ytp-pause-overlay, .ytp-cards-teaser) { display: none !important; }
+/* Page wrappers that would otherwise trap the fixed player. */
+html.karaoke-stage :is(ytd-app, #content, ytd-page-manager, ytd-watch-flexy, #columns, #primary, #primary-inner, #player, #player-container-outer, #player-container-inner, #player-container, #full-bleed-container, #player-full-bleed-container, ytd-player, #container.ytd-player) {
+  transform: none !important; filter: none !important; contain: none !important; will-change: auto !important; clip-path: none !important; overflow: visible !important;
+}

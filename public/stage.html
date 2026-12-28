@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Karaoke big screen</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<style>
+  body { height: 100vh; overflow: hidden; display: grid; grid-template-rows: 1fr auto; }
+  main { display: grid; align-content: center; padding: 6vh 7vw; min-width: 0; }
+  .lead { font-size: 4.4vh; color: var(--soft); }
+  /* Like the lyrics on a karaoke video: the name fills with colour as the countdown runs. */
+  .wipe { width: fit-content; font-size: clamp(9vh, 11vw, 21vh); font-weight: 800; line-height: 1.02; letter-spacing: -.02em; overflow-wrap: anywhere; padding-bottom: .08em;
+    background: linear-gradient(90deg, var(--sung) 50%, #fff 50%) 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .long { font-size: clamp(7vh, 7vw, 13vh); }
+  .title { font-size: 5.6vh; line-height: 1.2; margin-top: 2vh; }
+  footer { display: flex; align-items: center; gap: 5vw; padding: 3vh 7vw; background: var(--deep); }
+  .then { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3vw; }
+  .then b { display: block; font-size: 3.6vh; }
+  .then span { display: block; font-size: 2.5vh; }
+  .join { display: flex; align-items: center; gap: 2.4vh; font-size: 3vh; line-height: 1.25; flex: none; }
+  .join .qr { width: 19vh; height: 19vh; }
+  .join b { display: block; font-size: 2.4vh; font-weight: 600; color: var(--soft); }
+  #alert { position: fixed; inset: 0 0 auto; padding: 16px; text-align: center; background: var(--sung); color: var(--deep); font-size: 22px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="alert" hidden></div>
+<main id="main"></main>
+<footer><div class="then" id="then"></div><div class="join" id="join"></div></footer>
+<script type="module" src="/stage.js"></script>
+</body>
+</html>

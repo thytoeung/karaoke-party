@@ -1,0 +1,6 @@
+node_modules/
+.env
+
+# Created while the app runs: the queue, guests' names and picks, and past searches
+data/*
+!data/catalog.base.json

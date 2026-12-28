@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Karaoke big screen",
+  "version": "1.0.0",
+  "description": "Shows who is up next under YouTube videos on the karaoke big screen, and tells the karaoke app when a song ends.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "system.display"],
+  "host_permissions": ["http://localhost:5050/*", "https://www.youtube.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["http://localhost:5050/host*", "http://localhost:5050/stage*"], "js": ["local.js"], "run_at": "document_start" },
+    { "matches": ["https://www.youtube.com/*"], "js": ["youtube.js"], "css": ["youtube.css"], "run_at": "document_start" }
+  ]
+}

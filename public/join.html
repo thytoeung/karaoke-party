@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14235a">
+<title>Karaoke: pick a song</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<style>
+  body { padding-bottom: 90px; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--blue); padding-top: env(safe-area-inset-top); }
+  #now { padding: 14px 0 10px; min-height: 66px; }
+  #now b { color: var(--sung); }
+  #now.mine { background: var(--sung); color: var(--deep); margin: 0 -16px; padding-inline: 16px; font-weight: 700; }
+  #now.mine :is(b, .soft) { color: inherit; }
+  nav { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+  nav button { background: none; border-radius: 0; border-bottom: 3px solid transparent; color: var(--soft); font-size: 1.05rem; }
+  nav button[aria-selected=true] { color: #fff; border-color: var(--sung); }
+  #find { padding: 14px 0 10px; }
+  .chips { overflow-x: auto; margin: 0 -16px; padding: 10px 16px 2px; scrollbar-width: none; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  li { border-bottom: 1px solid #2b3c80; }
+  .song { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 0; background: none; border-radius: 0; text-align: left; font-weight: 400; }
+  .song > span:first-child { flex: 1; min-width: 0; }
+  .song b { display: block; font-size: 1.05rem; line-height: 1.25; }
+  .song .soft { font-size: .92rem; }
+  .plus { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--raised); color: var(--sung); font-size: 1.4rem; line-height: 1; }
+  .queued { color: var(--sung); }
+  #more, #online { width: 100%; margin-top: 14px; }
+  #queue li { display: flex; gap: 14px; align-items: center; padding: 12px 0; }
+  #queue .n { width: 1.6em; text-align: right; font-size: 1.3rem; font-weight: 700; color: var(--soft); flex: none; }
+  #queue .who { flex: 1; min-width: 0; }
+  #queue .who b { display: block; font-size: 1.1rem; }
+  #queue .mine b, #queue .mine .n { color: var(--sung); }
+  #offline { background: var(--bad); color: var(--deep); padding: 8px 16px; font-weight: 600; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <div id="offline" role="status" hidden>Reconnecting to the karaoke computer…</div>
+  <div class="wrap">
+    <div id="now" aria-live="polite"></div>
+    <nav role="tablist">
+      <button role="tab" id="tab-songs" aria-controls="songs" aria-selected="true">Pick a song</button>
+      <button role="tab" id="tab-queue" aria-controls="queue-panel" aria-selected="false">Queue</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="songs" role="tabpanel" aria-labelledby="tab-songs">
+    <form id="find" action="#">
+      <input type="search" id="q" placeholder="Song, artist or show" aria-label="Search songs, or paste a YouTube link" autocomplete="off" enterkeyhint="search">
+      <div class="chips" id="chips" role="group" aria-label="Sections"></div>
+    </form>
+    <ul id="results"></ul>
+    <button id="more" hidden>Show more songs</button>
+    <button id="online" hidden></button>
+    <ul id="online-results"></ul>
+  </section>
+  <section id="queue-panel" role="tabpanel" aria-labelledby="tab-queue" hidden>
+    <ol id="queue"></ol>
+  </section>
+</main>
+<dialog id="sheet" aria-labelledby="sheet-song">
+  <form method="dialog" id="submit">
+    <h2 id="sheet-song"></h2>
+    <p class="soft" id="sheet-detail"></p>
+    <p class="queued" id="sheet-note" hidden></p>
+    <label>Who is singing?<input type="text" id="names" maxlength="60" placeholder="One name, or several" autocomplete="off" enterkeyhint="done" required></label>
+    <div class="buttons">
+      <button type="button" class="quiet" id="cancel">Cancel</button>
+      <button class="main" id="add">Add to queue</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="/join.js"></script>
+</body>
+</html>
