@@ -209,12 +209,14 @@ function events(req, res, url) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://x');
   const json = (status, value) => {
     res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' });
     res.end(JSON.stringify(value));
   };
   try {
+    // A malformed address must be refused here, or it would stop the whole app.
+    need(URL.canParse(req.url, 'http://x'), 'Not found', 404);
+    const url = new URL(req.url, 'http://x');
     const file = req.method === 'GET' && files[url.pathname];
     const hostOnly = url.pathname.startsWith('/api/host/') || file?.[2];
     need(!hostOnly || isHost(req), 'This page only opens on the main computer.', 403);
