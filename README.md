@@ -109,3 +109,7 @@ Popular karaoke channels block their videos from playing inside other sites. So 
 | `test/` | Tests; run them with `npm test` |
 
 This project is not affiliated with YouTube or any karaoke channel. The song list holds only titles and links, not music.
+
+## License
+
+[MIT](LICENSE). You can use, change and share this code, as long as you keep the license notice.
