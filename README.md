@@ -4,7 +4,7 @@ Run a karaoke party at home with a computer, a second screen and YouTube. Guests
 
 - **Phones:** guests scan a QR code, search, and add a song with their names. They can see the whole queue. There is no app to install and nothing to sign up for.
 - **Host page:** drag songs to reorder them, spread out people who added several, pause, skip, or take a break.
-- **Big screen:** a countdown announces the next singer, then the video plays on the real YouTube site.
+- **Big screen:** a countdown announces the next singer, then the video plays on the real YouTube site. The QR code for adding songs stays on the left side the whole time.
 - **Song list:** about 2,100 karaoke songs with links are included, with sections for Disney, Hamilton, The Greatest Showman and New Year's. Guests can also search all of YouTube.
 
 ## What you need
@@ -86,7 +86,7 @@ Your changes are in `data/catalog.custom.json`. `npm run catalog` rebuilds the o
 | --- | --- |
 | Phones cannot open the page | Check they are on the main home Wi-Fi, not cellular or a guest network. |
 | The big screen says to click the video | Click it once. To stop it happening, open `chrome://settings/content/sound` and add `https://www.youtube.com` under "Allowed to play sound". |
-| The up-next bar is missing | Reload the extension on `chrome://extensions`, close the big screen, and open it again. |
+| The up-next bar or the QR code is missing over a video | Reload the extension on `chrome://extensions`, close the big screen, and open it again. |
 | Two different Chrome profiles are open | The extension only works in the profile where you added it. |
 | A song will not play | The app skips it after a few seconds and tells you. Ask the singer to pick another version. |
 
@@ -98,7 +98,7 @@ Your changes are in `data/catalog.custom.json`. `npm run catalog` rebuilds the o
 
 ## How it works
 
-Popular karaoke channels block their videos from playing inside other sites. So instead of an embedded player, the big screen opens the normal YouTube page, and the extension adds the strip at the bottom and tells the app when a song ends. It only touches the big-screen tab.
+Popular karaoke channels block their videos from playing inside other sites. So instead of an embedded player, the big screen opens the normal YouTube page, and the extension adds the strip at the bottom and the QR code on the left, and tells the app when a song ends. It only touches the big-screen tab.
 
 | Folder | What is in it |
 | --- | --- |

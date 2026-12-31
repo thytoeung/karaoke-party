@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/style.css">
 <style>
   body { height: 100vh; overflow: hidden; display: grid; grid-template-rows: 1fr auto; }
-  main { display: grid; align-content: center; padding: 6vh 7vw; min-width: 0; }
+  main { display: grid; align-content: center; padding: 6vh 7vw 6vh 38vh; min-width: 0; }
   .lead { font-size: 4.4vh; color: var(--soft); }
   /* Like the lyrics on a karaoke video: the name fills with colour as the countdown runs. */
   .wipe { width: fit-content; font-size: clamp(9vh, 11vw, 21vh); font-weight: 800; line-height: 1.02; letter-spacing: -.02em; overflow-wrap: anywhere; padding-bottom: .08em;
@@ -18,16 +18,18 @@
   .then { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3vw; }
   .then b { display: block; font-size: 3.6vh; }
   .then span { display: block; font-size: 2.5vh; }
-  .join { display: flex; align-items: center; gap: 2.4vh; font-size: 3vh; line-height: 1.25; flex: none; }
+  /* On the left, centred two thirds of the way down, as it is over the videos. */
+  .join { position: fixed; left: 4vh; top: 66.67vh; width: 28vh; translate: 0 -50%; display: grid; justify-items: center; gap: 1vh; text-align: center; font-size: 2.8vh; line-height: 1.25; }
   .join .qr { width: 19vh; height: 19vh; }
-  .join b { display: block; font-size: 2.4vh; font-weight: 600; color: var(--soft); }
+  .join b { font-size: 2.2vh; font-weight: 600; color: var(--soft); max-width: 100%; overflow-wrap: anywhere; }
   #alert { position: fixed; inset: 0 0 auto; padding: 16px; text-align: center; background: var(--sung); color: var(--deep); font-size: 22px; font-weight: 700; }
 </style>
 </head>
 <body>
 <div id="alert" hidden></div>
 <main id="main"></main>
-<footer><div class="then" id="then"></div><div class="join" id="join"></div></footer>
+<div class="join" id="join"></div>
+<footer><div class="then" id="then"></div></footer>
 <script type="module" src="/stage.js"></script>
 </body>
 </html>

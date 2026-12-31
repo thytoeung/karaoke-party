@@ -23,7 +23,7 @@ function draw() {
   $('then').replaceChildren(...following.map((e, i) => h('div', {},
     h('span', { class: 'soft' }, i === 0 ? (phase === 'countdown' || holding ? 'Then' : 'First up') : i === 1 ? 'After that' : 'And then'),
     h('b', { class: 'clip' }, e.names), h('span', { class: 'clip' }, e.song))));
-  $('join').replaceChildren(h('div', {}, 'Scan to add a song', h('b', {}, joinUrl.replace('http://', ''))), qrCode(qr));
+  $('join').replaceChildren(h('div', {}, 'Scan to add a song'), qrCode(qr), h('b', {}, joinUrl.replace('http://', '')));
   deadline = performance.now() + state.countdownLeft;
   state.total = countdown * 1000;
 }

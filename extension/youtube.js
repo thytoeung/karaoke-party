@@ -86,7 +86,7 @@
     if (!busy) tick();
   }, true);
 
-  // ---- The strip under the video -----------------------------------------
+  // ---- The strip under the video, and the code beside it -----------------------------------------
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -108,8 +108,11 @@
     .next { flex: 1 1 0; min-width: 0; display: flex; gap: 2.4vh; border-left: 2px solid #3a4c96; padding-left: 3vh; }
     .person { flex: 1 1 0; min-width: 0; }
     .empty { font-size: 2.8vh; align-self: center; }
-    .join { display: flex; align-items: center; gap: 1.4vh; font-size: 2.1vh; line-height: 1.25; flex: none; }
-    .join svg { height: 12.6vh; width: 12.6vh; background: #fff; border-radius: 0.6vh; }
+    .waiting { flex: none; }
+    /* Over the left edge of the video, centred two thirds of the way down. Clicks go through to the video. */
+    .join { position: fixed; left: 1.5vh; top: 66.67vh; transform: translateY(-50%); pointer-events: none; display: grid; justify-items: center; gap: 0.8vh;
+      padding: 1vh; border-radius: 1vh; background: #14235a; font-size: 1.9vh; line-height: 1.2; white-space: nowrap; }
+    .join svg { display: block; height: 16vh; width: 16vh; background: #fff; border-radius: 0.6vh; }
     .warn { position: absolute; left: 0; right: 0; bottom: 100%; padding: 2vh; text-align: center; font-size: 3.4vh; font-weight: 700; background: #ffd23f; color: #14235a; }
   `;
   let drawn = '';
@@ -136,11 +139,8 @@
     });
     if (!next.length) nextBox.append(el('div', 'empty', 'Nobody is up next yet. Scan the code to add a song.'));
     const join = el('div', 'join');
-    const words = el('div');
-    words.append(el('div', '', 'Scan to'), el('div', '', 'add a song'));
-    if (waiting > 3) words.append(el('div', 'label', `${waiting} waiting`));
-    join.append(words);
     if (qr) {
+      join.append(el('div', '', 'Scan to add a song'));
       const NS = 'http://www.w3.org/2000/svg';
       const svg = document.createElementNS(NS, 'svg');
       svg.setAttribute('viewBox', `-3 -3 ${qr.size + 6} ${qr.size + 6}`);
@@ -148,7 +148,9 @@
       svg.appendChild(document.createElementNS(NS, 'path')).setAttribute('d', qr.path);
       join.append(svg);
     }
-    strip.box.replaceChildren(nowBox, nextBox, join);
+    strip.box.replaceChildren(nowBox, nextBox);
+    if (waiting > 3) strip.box.append(el('div', 'label waiting', `${waiting} waiting`));
+    if (qr) strip.box.append(join);
     if (blocked) strip.box.append(el('div', 'warn', 'Click the video once to turn on the sound'));
   }
 
